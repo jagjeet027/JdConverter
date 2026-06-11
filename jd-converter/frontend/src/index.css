@@ -1,0 +1,22 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green-primary: #86BC25;
+  --green-dark: #007A5E;
+  --green-header: #006747;
+  --black: #1a1a1a;
+  --white: #ffffff;
+  --grey-bg: #F5F5F5;
+  --grey-light: #E8E8E8;
+  --grey-text: #595959;
+  --font: 'Arial', 'Helvetica Neue', sans-serif;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--grey-bg);
+  color: var(--black);
+  min-height: 100vh;
+}
+
+#root { min-height: 100vh; }

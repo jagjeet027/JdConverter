@@ -1,0 +1,158 @@
+
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+
+.main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  width: 100%;
+}
+
+.nav {
+  background: var(--white);
+  border-bottom: 3px solid var(--green-primary);
+  position: sticky; top: 0; z-index: 100;
+}
+.nav-inner {
+  max-width: 1100px; margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.nav-logo { display: flex; align-items: center; gap: 4px; }
+.logo-text { font-size: 1.4rem; font-weight: 700; color: var(--black); letter-spacing: -0.5px; }
+.logo-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green-primary); }
+.nav-title { color: var(--grey-text); font-size: 0.9rem; border-left: 1px solid var(--grey-light); padding-left: 1rem; }
+
+/* ─── Hero ─────────────────────────────────────────────── */
+.hero {
+  background: linear-gradient(135deg, var(--green-header) 0%, var(--green-dark) 100%);
+  padding: 3rem 1.5rem;
+}
+.hero-inner { max-width: 1100px; margin: 0 auto; }
+.hero h1 { color: var(--white); font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; line-height: 1.2; margin-bottom: 1rem; }
+.hero p { color: rgba(255,255,255,0.85); font-size: 1.05rem; max-width: 520px; }
+
+/* ─── Card ─────────────────────────────────────────────── */
+.card {
+  background: var(--white);
+  border-radius: 4px;
+  padding: 2rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  margin-top: 2rem;
+}
+.card-center { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+
+/* ─── Dropzone ─────────────────────────────────────────── */
+.dropzone {
+  border: 2px dashed var(--grey-light);
+  border-radius: 4px;
+  padding: 3rem 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--grey-bg);
+}
+.dropzone:hover, .dropzone.dragging { border-color: var(--green-primary); background: #f0f7e6; }
+.dropzone.has-file { border-color: var(--green-primary); border-style: solid; background: #f0f7e6; }
+.upload-icon { font-size: 2.5rem; margin-bottom: 0.75rem; color: var(--green-primary); }
+.dropzone p { color: var(--grey-text); font-size: 0.95rem; }
+.upload-hint { font-size: 0.82rem; color: #999; margin-top: 0.25rem; }
+.file-selected { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+.file-icon { font-size: 2.5rem; }
+.file-name { font-weight: 600; color: var(--black); font-size: 1rem; }
+.file-size { color: #999; font-size: 0.82rem; }
+.btn-link { background: none; border: none; color: var(--green-primary); cursor: pointer; font-size: 0.85rem; text-decoration: underline; }
+
+/* ─── Buttons ─────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.75rem 2rem; border-radius: 2px;
+  font-size: 0.95rem; font-weight: 600; cursor: pointer;
+  border: 2px solid transparent; transition: all 0.2s;
+  text-decoration: none;
+}
+.btn-primary { background: var(--green-primary); color: var(--white); width: 100%; margin-top: 1.25rem; }
+.btn-primary:hover { background: var(--green-dark); }
+.btn-outline { background: transparent; border-color: var(--green-primary); color: var(--green-primary); width: 100%; }
+.btn-outline:hover { background: var(--green-primary); color: var(--white); }
+
+/* ─── Format badges ─────────────────────────────────────── */
+.format-badges { display: flex; gap: 0.5rem; justify-content: center; margin-top: 1rem; }
+.badge { background: var(--grey-light); color: var(--grey-text); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
+.badge-ai { background: #e8f4e8; color: var(--green-dark); }
+
+/* ─── Alert ─────────────────────────────────────────────── */
+.alert { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-radius: 4px; font-size: 0.9rem; margin-top: 1rem; }
+.alert-error { background: #fff0f0; color: #c0392b; border: 1px solid #f5c6c6; }
+
+/* ─── Processing ─────────────────────────────────────────── */
+.spinner {
+  width: 48px; height: 48px;
+  border: 4px solid var(--grey-light);
+  border-top-color: var(--green-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.processing-msg { color: var(--grey-text); font-size: 0.95rem; }
+.processing-steps { display: flex; flex-direction: column; gap: 0.5rem; align-self: stretch; margin-top: 1rem; }
+.step-item { display: flex; align-items: center; gap: 0.75rem; font-size: 0.88rem; color: #bbb; }
+.step-item.done { color: var(--green-primary); }
+.step-item.active { color: var(--black); font-weight: 600; }
+.step-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--grey-light); flex-shrink: 0;
+}
+.step-item.done .step-dot { background: var(--green-primary); }
+.step-item.active .step-dot { background: var(--green-header); box-shadow: 0 0 0 3px rgba(0,103,71,0.2); }
+
+.preview-layout { display: grid; grid-template-columns: 1fr 320px; gap: 1.5rem; margin-top: 2rem; align-items: start; }
+@media (max-width: 768px) { .preview-layout { grid-template-columns: 1fr; } }
+
+.preview-sidebar { position: sticky; top: 80px; }
+.sidebar-card { padding: 1.5rem; }
+.sidebar-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--black); margin-bottom: 1rem; border-bottom: 2px solid var(--green-primary); padding-bottom: 0.5rem; }
+.field { display: flex; flex-direction: column; gap: 2px; margin-bottom: 0.75rem; }
+.field-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: #999; }
+.field-value { font-size: 0.88rem; color: var(--black); font-weight: 500; }
+.sidebar-actions { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1.25rem; }
+.sidebar-actions .btn { margin-top: 0; }
+
+/* ─── Doc Preview ─────────────────────────────────────────── */
+.preview-doc { background: var(--white); box-shadow: 0 2px 20px rgba(0,0,0,0.12); border-radius: 2px; overflow: hidden; }
+
+.doc-header-band {
+  background: var(--green-header);
+  padding: 1.5rem 2rem;
+  color: var(--white);
+}
+.doc-header-breadcrumb { font-size: 0.78rem; opacity: 0.8; margin-bottom: 0.5rem; }
+.doc-header-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 0.25rem; }
+.doc-header-sub { font-size: 0.88rem; opacity: 0.85; }
+
+.doc-body { padding: 1.75rem 2rem; }
+
+.doc-tagline { font-size: 1.15rem; font-weight: 700; color: var(--green-primary); margin-bottom: 0.75rem; }
+.doc-intro { font-size: 0.88rem; color: var(--grey-text); line-height: 1.6; margin-bottom: 1.25rem; }
+
+.doc-section { margin-bottom: 1.25rem; }
+.doc-section-rule { height: 3px; background: var(--green-dark); margin-bottom: 0.6rem; }
+.doc-section-title { font-size: 0.98rem; font-weight: 700; color: var(--green-dark); margin-bottom: 0.75rem; }
+.doc-section-body { font-size: 0.86rem; color: var(--grey-text); line-height: 1.6; }
+.doc-section-body p { margin-bottom: 0.5rem; }
+
+.doc-list { list-style: none; padding: 0; margin: 0.5rem 0; }
+.doc-list li { padding: 0.2rem 0 0.2rem 1.2rem; position: relative; font-size: 0.86rem; }
+.doc-list li::before { content: "•"; color: var(--green-primary); position: absolute; left: 0; font-weight: bold; }
+
+.doc-footer { border-top: 1px solid var(--grey-light); margin-top: 2rem; padding-top: 0.75rem; font-size: 0.75rem; color: #aaa; }
+
+.success-icon { width: 64px; height: 64px; border-radius: 50%; background: var(--green-primary); color: white; font-size: 2rem; display: flex; align-items: center; justify-content: center; }
+
+.how-it-works { background: var(--white); border-top: 1px solid var(--grey-light); padding: 3rem 1.5rem; margin-top: 3rem; }
+.section-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 2rem; color: var(--black); }
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
+.how-step { }
+.how-num { font-size: 2rem; font-weight: 700; color: var(--green-primary); line-height: 1; margin-bottom: 0.5rem; }
+.how-step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--black); }
+.how-step p { font-size: 0.88rem; color: var(--grey-text); line-height: 1.5; }
